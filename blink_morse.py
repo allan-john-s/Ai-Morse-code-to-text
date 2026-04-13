@@ -1,5 +1,5 @@
 import math
-from imutils.video import VideoStream
+from imutils.video import VideoStreamee
 from imutils import face_utils
 import imutils
 import dlib
@@ -61,6 +61,9 @@ def process_video_stream(video_stream, face_detector, landmark_predictor, left_e
 
     while True:
         frame = video_stream.read()
+        if frame is None:
+            print("Error: Failed to read frame from video stream. Check webcam connection.")
+            break
         frame = imutils.resize(frame, width=450)
         gray_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         detected_faces = face_detector(gray_frame, 0)
